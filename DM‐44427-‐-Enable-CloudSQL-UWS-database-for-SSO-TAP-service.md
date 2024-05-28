@@ -58,16 +58,14 @@ In addition to the above I had to create a serviceaccount.yaml file with the fol
 Note: _Something that confused me here (probably missing context or Helm experience) is that when I tried to use cadc-tap as the metadata.name of the serviceaccount, it did not work. It worked when it was set to "ssotap" for the SSO TAP service. There may be a better way to pass in the name of the chart that is using the dependent (i.e. ssotap), but I couldn't find a better way, so I've used the approach of allowing user to define a serviceAccount and and it's name in the values, i.e.:_
 
 
-        serviceAccount:
-	  # -- Specifies whether a service account should be created.
-	  create: false
-
-	  # -- Annotations to add to the service account
-	  annotations: {}
-
-	  # The name of the service account to use.
-	  # @default -- Generated using the fullname template
-	  name: "cadc-tap"
+    serviceAccount:
+        # -- Specifies whether a service account should be created.
+        create: false
+        # -- Annotations to add to the service account
+        annotations: {}
+        # The name of the service account to use.
+        # @default -- Generated using the fullname template
+        name: "cadc-tap"
   
 This approach seemed to be used elsewhere in phalanx (e.g. timesquare) so perhaps it is the right way?
 
