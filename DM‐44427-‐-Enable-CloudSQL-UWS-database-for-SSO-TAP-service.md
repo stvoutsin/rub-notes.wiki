@@ -1,5 +1,3 @@
-# DM-44427 - Enable CloudSQL UWS database for SSO TAP service
-
 Below the process of enabling CloudSQL for CADC TAP services is described.
 
 ### Step 1: Create a Postgres SQL database in CloudSQL
