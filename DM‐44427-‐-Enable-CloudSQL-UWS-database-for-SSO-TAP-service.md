@@ -127,7 +127,7 @@ Something similar could be done for the main lsst-tap-service if we want it ther
 
 Note: _No Junit tests were added, we probably should as new code has been added. Not really sure how to use Java mocking, could figure it out but may take some additional effort. Worth it or no?_
 
-## How were the changes tested?
+## How was the tap service built & tested
 
 Clone repo & build Docker image on local machine / Push to DockerHub repo and then replace tap-postgres image used in values-idfdev.yaml, push changes to branch.
 
@@ -158,7 +158,7 @@ Note: _The build produces a number of warnings. Most of them are of type:_
 
 _Worth fixing these or not?_
 
-## How was this tested?
+## How were the phalanx changes tested?
 
 Helm Unit tests for cadc-tap, to check the resource definitions are what we expect:
 
