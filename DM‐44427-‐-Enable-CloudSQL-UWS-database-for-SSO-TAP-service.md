@@ -201,6 +201,18 @@ Manual test of sso-tap on idfdev:
 
              Success
 
+ - Run with uws.enabled & cloudsql.disabled
+
+         - Check uws database is created in ssotap namespace
+
+             Success: UWS Database was created (postgresql://cadc-tap-uws-db/)
+             In addition, in the logs UWSInitAction was triggered, but did not try to recreate after noticing the uws schema already exists
+
+         - Run an async query to dp03:
+
+             Success
+
+Note: _In the case of using a local UWS database, the existing tap-postgres database populates the uws schema via sql files (https://github.com/lsst-sqre/tap-postgres/tree/master/docker/uws/uws-sql) which are ran on Docker container initialisation. The tap-server itself then tries to init the UWSInitAction, which sees that they exist so it does not do anything. Should we get rid of the first step, and create them via the UWSInitAction so that we are not maintaining our own version of the schema files?_
 
 
 ## Other considerations / thoughts:
