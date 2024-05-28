@@ -6,7 +6,9 @@ Also noted are any hurdles or challenges, as well as questions I had from the pr
 This involved firstly getting access to the Google Cloud Platform, familiarising myself with the dashboard and what is available. After consulting with the team, it looks like the resources on GCP are provisioned automatically via Terraform, and specifically triggered via a workflow that deploys the required resources via configuration available here: https://github.com/lsst/idf_deploy
 
 Enabling a new Postgres Database required altering: environment/deployments/science-platform/cloudsql/main.tf &   environment/deployments/science-platform/env/dev-cloudsql.tfvars
+
 To trigger a Terraform rebuild process we update the Serial number of the according env/ file. 
+
 The changes to main.tf can be found here:
 https://github.com/lsst/idf_deploy/pull/523/files#diff-f085534f4ad16de3a7a849e963426a1d28096939b760c32eaf6493d7a15759d6 which create various resources (database, serviceaccount, IAM member etc..)
 
@@ -14,6 +16,7 @@ https://github.com/lsst/idf_deploy/pull/523/files#diff-f085534f4ad16de3a7a849e96
 ### Step 2: Create password for CloudSQL SSO Database
 
 This was not an obvious one, (perhaps should have been?) but after advice from @rra what was required for access to the database was to first generate a password for it, which was done via the GCP dashboard.
+
 Once the password was set, the following steps were also required:
 
   - Add secret to 1password (Under Squre)
@@ -24,6 +27,7 @@ Once the password was set, the following steps were also required:
 ### Step 3: Setup TAP chart to use Cloud SQL Proxy & setup serviceAccount
 
 Instructions for setting up Cloud SQL Proxy so that the TAP service can access the CloudSQL Database were available here: https://phalanx.lsst.io/developers/helm-chart/cloud-sql.html 
+
 I did not run the "Set up workload identity for Cloud SQL" seems like it is not required for this?
 Essentially the changes required boil down to adding the described snippet to create the CloudSQL container in the tap-deployment.yaml & modifying the values.yaml file to allow defining how to enable cloudSQL for the deployment.
 
@@ -99,9 +103,10 @@ This allows us to pass in a username and database URL which get picked up if clo
 uwsDatabaseUsername & uwsDatabaseUrl can be passed in via config.
 
 A couple of considerations here: 
-  What if user wants to use an external UWS service, but not using cloudSQL. Not possible with this approach, needs some modifications to the config struture & logic.
-  reading the uwspassword is also tied to the use of cloudsql, it only get's triggered when it is enabled
-  What if cloudsql is enabled, but uwsDatabaseUsername & uwsDatabaseUrl are not? Should we make those required if cloudsql is enabled?
+
+What if user wants to use an external UWS service, but not using cloudSQL. Not possible with this approach, needs some modifications to the config struture & logic. Reading the uwspassword is also tied to the use of cloudsql, it only get's triggered when it is enabled
+
+What if cloudsql is enabled, but uwsDatabaseUsername & uwsDatabaseUrl are not? Should we make those required if cloudsql is enabled?
   
   
 ### Step 6: Enable Auto-initialisation of the UWS database
@@ -109,6 +114,7 @@ A couple of considerations here:
 As we don't want to have to manually create the uws schema and tables when creating a new UWS db, but also to be able to do migrations an automated process would be good to have.
 
 I went through a few different approaches here, using an init container, using a K8s batch job pre-hook (similar to gafaelfawr, perhaps enabled or disabled via config) and finally via the application.
+
 Settled on the third, after navigating through various codebases (opencadc, lsst-tap-service, tap-postgres, dal-siav2) and noting that there is code / sql files to create the tables in the OpenCADC tap service. 
 
 I created a Java class (similar to what is done in siav2) which uses the opencadc - InitDatabaseUWS class to initialise the tables. This can be set in the context.xml file of the project to run on initialisation of the Java app. This way we aren't maintaining and keeping up-to-date our own version of the .sql files which create the tables, but rely and OpenCADC to do so. 
