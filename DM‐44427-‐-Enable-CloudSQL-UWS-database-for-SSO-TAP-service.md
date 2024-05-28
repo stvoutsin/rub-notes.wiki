@@ -182,15 +182,23 @@ Helm Unit tests for cadc-tap, to check the resource definitions are what we expe
 Manual test of sso-tap on idfdev:
 
  - Run on empty SSOTAP CloudSQL database
+
          - Check tables created
+
              Success: Schema & Tables created when app initialised in CloudSQL UWS db
+
 	 - Run an async query to dp03:
+
 	     Success
  
  - Run on already initialized SSOTAP CloudSQL database
+
          - Check tables not modified
+
              Success: Schema & Tables not modified in CloudSQL UWS db
+
 	 - Run an async query to dp03:
+
 	     Success
 
 
