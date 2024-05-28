@@ -139,7 +139,7 @@ _Perhaps the right versions are defined somewhere and I missed them?_
 
 For the build to work I ran:
 
-    docker run -it -v /home/stelios/projects/tap-postgres:/app gradle:7.6 bash
+    docker run -it -v /home/stelios/projects/tap-postgres:/app gradle:7.6 -w /app bash
 
 And then run:
   
@@ -148,8 +148,8 @@ And then run:
     
 on local machine:
 
-      (cd docker/tap && docker build . -t stvoutsin/tap-postgres-service:1.16.0)
-      docker push stvoutsin/tap-postgres-service:1.16.0
+      (cd docker/tap && docker build . -t stvoutsin/tap-postgres-service:1.15.0)
+      docker push stvoutsin/tap-postgres-service:1.15.0
       
 Note: _The build produces a number of warnings. Most of them are of type:_
 
