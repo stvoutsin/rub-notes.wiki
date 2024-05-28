@@ -1,4 +1,4 @@
-Below the process of enabling CloudSQL for CADC TAP services is described.
+Below the process of enabling CloudSQL for CADC TAP services is described. Also noted are any hurdles or challenges, as well as questions I had from the process.
 
 ### Step 1: Create a Postgres SQL database in CloudSQL
 
