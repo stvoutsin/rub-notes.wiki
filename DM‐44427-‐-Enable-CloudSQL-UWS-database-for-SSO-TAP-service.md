@@ -187,9 +187,9 @@ Manual test of sso-tap on idfdev:
 
              Success: Schema & Tables created when app initialised in CloudSQL UWS db
 
-	 - Run an async query to dp03:
+         - Run an async query to dp03:
 
-	     Success
+             Success
  
  - Run on already initialized SSOTAP CloudSQL database
 
@@ -197,9 +197,9 @@ Manual test of sso-tap on idfdev:
 
              Success: Schema & Tables not modified in CloudSQL UWS db
 
-	 - Run an async query to dp03:
+         - Run an async query to dp03:
 
-	     Success
+             Success
 
 
 
