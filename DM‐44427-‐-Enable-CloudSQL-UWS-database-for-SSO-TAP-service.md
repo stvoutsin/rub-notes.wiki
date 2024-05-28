@@ -77,7 +77,7 @@ _However as a user seeing the expected values for the chart, it may be confusing
 
 ### Step 4: Make UWS optional
 
-The base cadc-tap Chart deploys by default along with the tap-deployment a uws database, so now that we want to allow connecting to an alternative UWS database, this needs to be optional. To do this I added a chech "uws: enabled" which can be passed in to the chart values.yaml (enabled by default) which when disabled does not create the UWS database and according resources.
+The base cadc-tap Chart deploys by default along with the tap-deployment a uws database, so now that we want to allow connecting to an alternative UWS database, this needs to be optional. To do this I added a check "uws: enabled" which can be passed in to the chart values.yaml (enabled by default) which when disabled does not create the UWS database and according resources.
 
 
 ### Step 5: Enable UWS database configuration to be defined in cadc TAP chart.
