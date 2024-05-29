@@ -260,3 +260,32 @@ If we wanted to another DB server would it be possible, what would have to be ch
 ### What should be in config and what shouldn't in the values file for TAP?
 
 In the cadc-tap / ssotap values.yaml file, I got a big confused about what should be under config and what shouldn't. 
+
+
+### Issue with tap-postgres build
+
+During the experiment, while builds & deploys had been working on May 28th, I started seeing an authentication error message in Tomcat. Following some investigation, it seems likely that a newer version of cadc-utils was pulled, which includes changes to the Authentication code:
+
+https://github.com/opencadc/core/commit/b681a0b1a855b802c2168c62f447ba2a1078834e#diff-3fa0510891479167c61aff803184c572a65640696e8df45d809421bd4150dcd3
+
+Things I tried:
+
+- Build & Deploy tap-postgres:main [FAILED]
+
+- Build & Deploy tap-postgres:tickets/DM-44524 [FAILED]
+
+- Test TAP service (not SSO) [SUCCESS]
+
+- Test last released SQRE tap-postgres image [SUCCESS]
+
+Compare cadc--tap library versions between the SSOTAP that fails & the last released one that works for the relevant authentication code:
+
+    FAIL_VERSION = cadc-tap:1.11.2
+
+    SUCCESS_VERSION = cadc-tap:1.10.7
+
+Try freezing cadc-tap releases to specific versions: 
+ 
+    Success
+
+Leaving the max version open potentially breaks newer builds when backwards incompatible changes are introduced. Is this intended? Is the expectation to bring the patched version up to date when it breaks before a new build? Are there reasons to avoid freezing to specific versions of cadc-tap libs?
