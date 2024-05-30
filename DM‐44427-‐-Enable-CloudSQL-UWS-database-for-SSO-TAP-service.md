@@ -252,7 +252,7 @@ Should this be added to the workflows? Could use alternatives like pytests to te
 
 ### Is UWS coupled with the use of Postgres? 
 
-A lot of the code / configuration may be coupled to using Postgres as the Database technology, perhaps due to the use of the CADC software which was designed with PG as as the target, though this may be different nowadays, as I'm not familiary with whether they are designing their software to be Database agnostic.
+A lot of the code / configuration may be coupled to using Postgres as the Database technology, perhaps due to the use of the CADC software which was designed with PG as as the target, though this may be different nowadays, as I'm not familiar with whether they are designing their software to be Database agnostic.
 
 If we wanted to another DB server would it be possible, what would have to be changed / configured?
 
