@@ -289,3 +289,7 @@ Try freezing cadc-tap releases to specific versions:
     Success
 
 Leaving the max version open potentially breaks newer builds when backwards incompatible changes are introduced. Is this intended? Is the expectation to bring the patched version up to date when it breaks before a new build? Are there reasons to avoid freezing to specific versions of cadc-tap libs?
+
+### uws not queryable.
+
+The uws.job is not queryable on either the tap or ssotap, even though it appears in TAP_SCHEMA. Not sure if this is a known issue or not, but I imagine its unintended, as it would cause validation issues,
